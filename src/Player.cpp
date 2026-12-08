@@ -100,6 +100,7 @@ void Player::Move() {
 		anims.SetCurrent("move");
 	}
 	if (godMode) { //metodo para volar
+		velocity.y = 0; //Arreglo de vuelo
 		if (Engine::GetInstance().input->GetKey(SDL_SCANCODE_W) == KEY_REPEAT) {
 			velocity.y = -speed;
 		}
@@ -120,7 +121,7 @@ void Player::Jump() {
 
 void Player::ApplyPhysics() {
 	// Preserve vertical speed while jumping
-	if (isJumping == true) {
+	if (isJumping == true && !godMode) { //revisa que no este activo.
 		velocity.y = Engine::GetInstance().physics->GetYVelocity(pbody);
 	}
 

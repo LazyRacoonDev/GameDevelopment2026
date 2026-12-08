@@ -82,7 +82,8 @@ bool Engine::Awake() {
     LoadConfig();
     // L05: TODO 3: Read the title from the config file and set the variable gameTitle, read targetFrameRate and set the variables
     gameTitle = configFile.child("config").child("engine").child("title").child_value();
-    targetFrameRate = configFile.child("config").child("engine").child("configFrameRate").attribute("value").as_int();
+    targetFrameRate = configFile.child("config").child("engine").child("targetFrameRate").attribute("value").as_int();
+	configFrameRate = targetFrameRate;
 
     //Iterates the module list and calls Awake on each module
     bool result = true;

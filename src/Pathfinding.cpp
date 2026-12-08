@@ -365,18 +365,14 @@ void Pathfinding::PropagateDijkstra() {
     }
 }
 
-void Pathfinding::PropagateAStar(ASTAR_HEURISTICS heuristic) {
+void Pathfinding::PropagateAStar(ASTAR_HEURISTICS heuristic, Vector2D destinationTile) { //se ha añadido nuevo parametro para que la avispa se quede encima del player
 
-    // L13: TODO 2: Adapt Dijkstra algorithm for AStar. Consider the different heuristics
-
-    Vector2D playerPos = Engine::GetInstance().scene.get()->GetPlayerPosition();
-    Vector2D playerPosTile = Engine::GetInstance().map.get()->WorldToMap((int)playerPos.getX(), (int)playerPos.getY());
 
     bool foundDestination = false;
     if (!frontierAStar.empty()) {
         Vector2D frontierTile = frontierAStar.top().second;
 
-        if (frontierTile == playerPosTile) {
+        if (frontierTile == destinationTile) { //si la casilla es el destino
             foundDestination = true;
 
             //When the destination is reach, call the function ComputePath
@@ -419,13 +415,13 @@ void Pathfinding::PropagateAStar(ASTAR_HEURISTICS heuristic) {
             switch (heuristic)
             {
             case ASTAR_HEURISTICS::MANHATTAN:
-                h = (int)neighbor.distanceManhattan(playerPosTile);
+                h = (int)neighbor.distanceManhattan(destinationTile); //añadido destinationfile para esatr encima del player
                 break;
             case ASTAR_HEURISTICS::EUCLIDEAN:
-                h = (int)neighbor.distanceEuclidean(playerPosTile);
+                h = (int)neighbor.distanceEuclidean(destinationTile); //añadido destinationfile para esatr encima del player
                 break;
             case ASTAR_HEURISTICS::SQUARED:
-                h = (int)neighbor.distanceSquared(playerPosTile);
+                h = (int)neighbor.distanceSquared(destinationTile); //añadido destinationfile para esatr encima del player
                 break;
             }
 

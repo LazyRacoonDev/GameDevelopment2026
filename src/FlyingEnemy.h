@@ -38,11 +38,11 @@ private:
 	PhysBody* pbody;
 
 	std::shared_ptr<Pathfinding> pathfinding; //puntero compartido para pathfinding
-	Vector2D lastPlayerTile =Vector2D(-1,-1); //variable para ultima posicion de jugador
-
+	Vector2D lastPlayerTile =Vector2D(-1,-1); //variable para la posicion objetivo
 	Vector2D lastMyTile = Vector2D(-1, -1); //variable para la ultima posicion del enemigo
+	Vector2D targetTile; //la casilla que busca la avispa
 
-	void ComputePathToPlayer(); //funcion para calcular camino
+	void ComputePathToPlayer(Vector2D targetTile); //funcion para calcular camino hasta targetTile
 
 	void FollowPath(); //funcion para seguir el camino
 };

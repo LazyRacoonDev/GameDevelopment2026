@@ -34,7 +34,7 @@ public:
     void PropagateDijkstra();
 
     // L13: A* Pathfinding methods
-    void PropagateAStar(ASTAR_HEURISTICS heuristic);
+    void PropagateAStar(ASTAR_HEURISTICS heuristic, Vector2D destinationTile); //se ha añadido nuevo parametro para que la avispa se quede por encima del player
     
 public:
 

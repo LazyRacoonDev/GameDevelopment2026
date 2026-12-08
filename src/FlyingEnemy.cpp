@@ -53,10 +53,11 @@ bool FlyingEnemy::Update(float dt)
 	Vector2D playerPos = Engine::GetInstance().scene->GetPlayerPosition();
 	Vector2D playerTile = Engine::GetInstance().map->WorldToMap((int)playerPos.getX(), (int)playerPos.getY());
 	Vector2D myTile = Engine::GetInstance().map->WorldToMap((int)position.getX(), (int)position.getY()); //variable para posicion del eemigo en tiles
+	Vector2D targetTile = Vector2D(playerTile.getX(), playerTile.getY() - 4); //casilla objetivo para la avispa
 	
-	if (playerTile != lastPlayerTile || myTile != lastMyTile) { //da nuevo path si se ha movido el jugador o si la abeja se ha movido
-		ComputePathToPlayer();
-		lastPlayerTile = playerTile;
+	if (targetTile != lastPlayerTile || myTile != lastMyTile) { //da nuevo path si cambia la casilla objetivo
+		ComputePathToPlayer(targetTile); 
+		lastPlayerTile = targetTile;
 		lastMyTile = myTile;
 	}
 	FollowPath(); //sigue el path calculado
@@ -94,12 +95,12 @@ bool FlyingEnemy::Destroy()
 void FlyingEnemy::OnCollision(PhysBody* physA, PhysBody* physB) {
 }
 
-//calcula el pathfinding hacia el jugador
-void FlyingEnemy::ComputePathToPlayer() { 
+//calcula el camino desde la avispa al objetivo
+void FlyingEnemy::ComputePathToPlayer(Vector2D targetTile) { 
 	Vector2D myTile = Engine::GetInstance().map->WorldToMap((int)position.getX(), (int)position.getY()); //obtiene la posicion del enemigo en tiles
 	pathfinding->ResetPath(myTile); //resetea el pathfinding con la posicion 
 	while (!pathfinding->frontierAStar.empty() && pathfinding->pathTiles.empty()) { //mientras haya nodos y no se haya encontrado el path, se repite hasta encontrar path
-		pathfinding->PropagateAStar(ASTAR_HEURISTICS::MANHATTAN); //continua el camino hasta que encuentra  player
+		pathfinding->PropagateAStar(ASTAR_HEURISTICS::MANHATTAN, targetTile); //continua el camino hasta que encuentra  player
 	}
 }
 

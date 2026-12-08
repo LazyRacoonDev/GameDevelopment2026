@@ -99,6 +99,12 @@ struct MapData
     std::list<MapLayer*> layers;
 };
 
+struct SpawnPoint 
+{
+    std::string name;
+    Vector2D position;
+};
+
 class Map : public Module
 {
 public:
@@ -138,6 +144,7 @@ public:
 public: 
     std::string mapFileName;
     std::string mapPath;
+	std::list<SpawnPoint> spawnPoints;
 
 private:
     bool mapLoaded;

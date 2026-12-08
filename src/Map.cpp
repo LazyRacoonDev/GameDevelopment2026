@@ -101,6 +101,7 @@ bool Map::CleanUp()
     }
     mapData.layers.clear();
 
+    spawnPoints.clear(); //limpia lista de spawns
     return true;
 }
 
@@ -175,6 +176,19 @@ bool Map::Load(std::string path, std::string fileName)
 
             //add the layer to the map
             mapData.layers.push_back(mapLayer);
+        }
+
+        for (pugi::xml_node objectGroupNode = mapFileXML.child("map").child("objectgroup"); objectGroupNode != NULL; objectGroupNode = objectGroupNode.next_sibling("objectgroup")) {
+			std::string groupName = objectGroupNode.attribute("name").as_string(); //creo lista para los diferentes grupos de objetos
+            if (groupName == "Entities") {
+                for (pugi::xml_node objectNode = objectGroupNode.child("object"); objectNode != NULL; objectNode = objectNode.next_sibling("object")) {
+                    SpawnPoint spawn; //Crea objeto para añadir a la lista
+					spawn.name = objectNode.attribute("name").as_string(); //Da nombre del objeto que se crea
+                    spawn.position.setX(objectNode.attribute("x").as_float()); //PosicionX del objeto
+					spawn.position.setY(objectNode.attribute("y").as_float()); //PosicionY del objeto
+					spawnPoints.push_back(spawn); //Añade spawnpoint a la lista
+                }
+            }
         }
 
         // L08 TODO 3: Create colliders

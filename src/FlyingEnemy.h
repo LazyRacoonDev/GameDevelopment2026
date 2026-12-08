@@ -2,6 +2,7 @@
 
 #include "Entity.h"
 #include "Animation.h"
+#include "Pathfinding.h"
 #include <SDL3/SDL.h>
 
 struct SDL_Texture;
@@ -25,9 +26,6 @@ public:
 
 	void OnCollision(PhysBody* physA, PhysBody* physB);
 
-public:
-
-
 private:
 
 	SDL_Texture* texture;
@@ -38,5 +36,10 @@ private:
 	float speed = 2.0f; 
 
 	PhysBody* pbody;
+
+	std::shared_ptr<Pathfinding> pathfinding; //puntero compartido para pathfinding
+	Vector2D lastPlayerTile =Vector2D(-1,-1); //variable para ultima posicion de jugador
+
+	void ComputePathToPlayer(); //funcion para calcular camino
 };
 

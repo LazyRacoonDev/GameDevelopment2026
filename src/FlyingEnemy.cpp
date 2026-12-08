@@ -36,6 +36,7 @@ bool FlyingEnemy::Start() {
 
 	Engine::GetInstance().physics->SetGravityScale(pbody, 0.0f); 
 
+	pathfinding = std::make_shared<Pathfinding>(); //se crea el path para enemigo volador
 	return true;
 }
 
@@ -49,14 +50,31 @@ bool FlyingEnemy::Update(float dt)
 	position.setX((float)x);
 	position.setY((float)y);
 
+	Vector2D playerPos = Engine::GetInstance().scene->GetPlayerPosition();
+	Vector2D playerTile = Engine::GetInstance().map->WorldToMap((int)playerPos.getX(), (int)playerPos.getY());
+	
+	if (playerTile != lastPlayerTile) { //da nuevo path si se ha  movido el jugador
+		ComputePathToPlayer();
+		lastPlayerTile = playerTile;
+	}
+
 	SDL_Rect frame{ 0,0,32,32 };
 	Engine::GetInstance().render->DrawTexture(texture, x -texW / 2, y - texH / 2, &frame);
+
+	if (Engine::GetInstance().physics->debug) { //si esta activo modo debug, dibuja pathfinding
+		pathfinding->DrawPath();
+	}
 
 	return true;
 }
 
 bool FlyingEnemy::CleanUp()
 {
+
+	if (pathfinding != nullptr) { //limpia pathfinding
+		pathfinding->CleanUp();
+	}
+
 	Engine::GetInstance().textures->UnLoad(texture);
 	Engine::GetInstance().physics->DeletePhysBody(pbody);
 	return true;
@@ -71,4 +89,13 @@ bool FlyingEnemy::Destroy()
 }
 
 void FlyingEnemy::OnCollision(PhysBody* physA, PhysBody* physB) {
+}
+
+//calcula el pathfinding hacia el jugador
+void FlyingEnemy::ComputePathToPlayer() { 
+	Vector2D myTile = Engine::GetInstance().map->WorldToMap((int)position.getX(), (int)position.getY()); //obtiene la posicion del enemigo en tiles
+	pathfinding->ResetPath(myTile); //resetea el pathfinding con la posicion 
+	while (!pathfinding->frontierAStar.empty() && pathfinding->pathTiles.empty()) { //mientras haya nodos y no se haya encontrado el path, se repite hasta encontrar path
+		pathfinding->PropagateAStar(ASTAR_HEURISTICS::MANHATTAN); //continua el camino hasta que encuentra  player
+	}
 }

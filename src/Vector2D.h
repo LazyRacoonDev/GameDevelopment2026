@@ -22,6 +22,7 @@ public:
     Vector2D operator*(float scalar) const;
     Vector2D operator/(float scalar) const;
     bool operator==(const Vector2D& other) const;
+    bool operator!=(const Vector2D& other) const; //Arreglo para el error de .cpp
 
 	//Traido del handout 13
     bool operator<(const Vector2D& other) const;

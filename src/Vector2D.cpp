@@ -58,6 +58,10 @@ bool Vector2D::operator==(const Vector2D& other) const {
     return x == other.x && y == other.y;
 }
 
+bool Vector2D::operator!=(const Vector2D & other) const { //arreglo de error 
+	return !(*this == other); //dos vectores son diferentes si no son el mismo
+}
+
 // L12: ordering used to break ties between tiles with the same cost
 bool Vector2D::operator<(const Vector2D& other) const {
     return x < other.x || (x == other.x && y < other.y);

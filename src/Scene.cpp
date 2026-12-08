@@ -73,6 +73,9 @@ bool Scene::Update(float dt)
 	if(Engine::GetInstance().input.get()->GetKey(SDL_SCANCODE_RIGHT) == KEY_REPEAT)
 		Engine::GetInstance().render.get()->camera.x += (int)ceil(camSpeed * dt);
 
+	if(Engine::GetInstance().input.get()->GetKey(SDL_SCANCODE_H) == KEY_DOWN)
+		helpMenu = !helpMenu;
+
 	return true;
 }
 
@@ -84,6 +87,17 @@ bool Scene::PostUpdate()
 	if(Engine::GetInstance().input->GetKey(SDL_SCANCODE_ESCAPE) == KEY_DOWN)
 		ret = false;
 
+
+	//Panel de ayuda.
+	if (helpMenu) {
+		SDL_Rect panel{ 20, 20, 300, 180 };
+		Engine::GetInstance().render->DrawRectangle(panel, 0, 0, 0, 360, true, false);
+		Engine::GetInstance().render->DrawText("Panel de ayuda y debug", 30, 30, 255, 255, 255);
+		Engine::GetInstance().render->DrawText("H: Mostrar/Ocultar Panel.", 30, 45, 255, 255, 255);
+		Engine::GetInstance().render->DrawText("F9: Debug Colisiones", 30, 60, 255, 255, 255);
+		Engine::GetInstance().render->DrawText("F10: GodMode", 30, 75, 255, 255, 255);
+		Engine::GetInstance().render->DrawText("F11: Lock 30FPS", 30, 90, 255, 255, 255);
+	}
 	return ret;
 }
 

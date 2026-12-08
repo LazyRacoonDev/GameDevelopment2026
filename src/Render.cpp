@@ -279,3 +279,9 @@ bool Render::DrawCircle(int x, int y, int radius, Uint8 r, Uint8 g, Uint8 b, Uin
 
 	return ret;
 }
+
+bool Render::DrawText(const char* text, int x, int y, Uint8 r, Uint8 g, Uint8 b) const {
+	SDL_SetRenderDrawColor(renderer, r, g, b, 255);
+	SDL_RenderDebugText(renderer, (float) x, (float) y, text);
+	return true;
+}

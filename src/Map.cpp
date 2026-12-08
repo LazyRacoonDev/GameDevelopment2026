@@ -46,7 +46,7 @@ bool Map::Update(float dt)
 					for (int j = 0; j < mapData.width; j++) {
 						// L07 TODO 9: Complete the draw function
                         //Get the gid from tile
-                        int gid = mapLayer->Get(i, j);
+                        int gid = mapLayer->Get(j, i);
 
                         //Check if the gid is different from 0 - some tiles are empty
                         if (gid != 0) {
@@ -56,7 +56,7 @@ bool Map::Update(float dt)
                                 //Get the Rect from the tileSetTexture;
                                 SDL_Rect tileRect = tileSet->GetRect(gid);
                                 //Get the screen coordinates from the tile coordinates
-                                Vector2D mapCoord = MapToWorld(i, j);
+                                Vector2D mapCoord = MapToWorld(j, i);
                                 //Draw the texture
                                 Engine::GetInstance().render->DrawTexture(tileSet->texture, (int)mapCoord.getX(), (int)mapCoord.getY(), &tileRect);
                             }
@@ -200,14 +200,14 @@ bool Map::Load(std::string path, std::string fileName)
             if (mapLayer->name == "Collisions") {
                 for (int i = 0; i < mapData.height; i++) {
                     for (int j = 0; j < mapData.width; j++) {
-                        int gid = mapLayer->Get(i, j);
+                        int gid = mapLayer->Get(j, i);
                         if (gid == 49) {
-                            Vector2D mapCoord = MapToWorld(i, j);
+                            Vector2D mapCoord = MapToWorld(j, i);
                             PhysBody* c1 = Engine::GetInstance().physics.get()->CreateRectangle(mapCoord.getX()+ mapData.tileWidth/2, mapCoord.getY()+ mapData.tileHeight/2, mapData.tileWidth, mapData.tileHeight, STATIC);
                             c1->ctype = ColliderType::PLATFORM;
                         }
                         else if (gid == 50) {
-                            Vector2D mapCoord = MapToWorld(i, j);
+                            Vector2D mapCoord = MapToWorld(j, i);
                             PhysBody* c2 = Engine::GetInstance().physics.get()->CreateRectangle(mapCoord.getX() + mapData.tileWidth / 2, mapCoord.getY() + mapData.tileHeight / 2, mapData.tileWidth, mapData.tileHeight, STATIC);
                             c2->ctype = ColliderType::SPIKE;
 						}
@@ -253,12 +253,12 @@ bool Map::Load(std::string path, std::string fileName)
 }
 
 // L07: TODO 8: Create a method that translates x,y coordinates from map positions to world positions
-Vector2D Map::MapToWorld(int i, int j) const
+Vector2D Map::MapToWorld(int x, int y) const
 {
     Vector2D ret;
 
-    ret.setX((float)(j * mapData.tileWidth));
-    ret.setY((float)(i * mapData.tileHeight));
+    ret.setX((float)(x * mapData.tileWidth));
+    ret.setY((float)(y * mapData.tileHeight));
 
     return ret;
 }
@@ -289,6 +289,36 @@ Vector2D Map::GetMapSizeInPixels()
     return sizeInPixels;
 }
 
+Vector2D Map::WorldToMap(int x, int y) const {
 
+    Vector2D ret(0, 0);
+    ret.setX((float)std::floor((float)x / mapData.tileWidth));
+    ret.setY((float)std::floor((float)y / mapData.tileHeight));
 
+    return ret;
+}
 
+Vector2D Map::GetMapSizeInTiles()
+{
+    return Vector2D((float)mapData.width, (float)mapData.height);
+}
+
+int Map::GetTileWidth() const
+{
+    return mapData.tileWidth;
+}
+
+int Map::GetTileHeight() const
+{
+    return mapData.tileHeight;
+}
+
+const MapLayer* Map::GetNavigationLayer() const {
+    for (const auto& layer : mapData.layers) {
+        if (layer->properties.GetProperty("Navigation") != NULL &&
+            layer->properties.GetProperty("Navigation")->value) {
+            return layer;
+        }
+    }
+    return nullptr;
+}

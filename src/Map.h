@@ -50,9 +50,9 @@ struct MapLayer
     Properties properties;
 
     // L07: TODO 6: Short function to get the gid value of i,j
-    unsigned int Get(int i, int j) const
+    unsigned int Get(int x, int y) const
     {
-        return tiles[(i * width) + j];
+        return tiles[(y * width) + x]; //Cambiado como el hadnout 13
     }
 };
 
@@ -130,7 +130,9 @@ public:
     bool Load(std::string path, std::string mapFileName);
 
     // L07: TODO 8: Create a method that translates x,y coordinates from map positions to world positions
-    Vector2D MapToWorld(int i, int j) const;
+    Vector2D MapToWorld(int x, int y) const;
+
+    Vector2D WorldToMap(int x, int y) const;
 
     // L09: TODO 2: Implement function to the Tileset based on a tile id
     TileSet* GetTilesetFromTileId(int gid) const;
@@ -140,6 +142,12 @@ public:
 
 	// L10: TODO 7: Create a method to get the map size in pixels
 	Vector2D GetMapSizeInPixels();
+
+    Vector2D GetMapSizeInTiles();
+    int GetTileWidth() const;
+    int GetTileHeight() const;
+
+    const MapLayer* GetNavigationLayer() const;
 
 public: 
     std::string mapFileName;

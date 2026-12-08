@@ -42,10 +42,10 @@ bool Scene::Start()
 	//L06 TODO 3: Call the function to load the map. 
 	Engine::GetInstance().map->Load("Assets/Maps/", "MapTemplate.tmx");
 	
-	for (const auto& spawn : Engine::GetInstance().map->spawnPoints) {
-		if (spawn.name == "Moneda") {
-			std::shared_ptr<Item> item = std::dynamic_pointer_cast<Item>(Engine::GetInstance().entityManager->CreateEntity(EntityType::ITEM));
-			item->position = spawn.position;
+	for (const auto& spawn : Engine::GetInstance().map->spawnPoints) { //recorre la lista de spawns 
+		if (spawn.name == "Moneda") { //si el nombre de spawn es moneda crea una
+			std::shared_ptr<Item> item = std::dynamic_pointer_cast<Item>(Engine::GetInstance().entityManager->CreateEntity(EntityType::ITEM)); //codigo reutilizado de la creacion de la moneda original
+			item->position = spawn.position; // da la posiivion de spawn a la moneda
 		}
 	}
 	return true;

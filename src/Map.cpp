@@ -192,6 +192,11 @@ bool Map::Load(std::string path, std::string fileName)
                             PhysBody* c1 = Engine::GetInstance().physics.get()->CreateRectangle(mapCoord.getX()+ mapData.tileWidth/2, mapCoord.getY()+ mapData.tileHeight/2, mapData.tileWidth, mapData.tileHeight, STATIC);
                             c1->ctype = ColliderType::PLATFORM;
                         }
+                        else if (gid == 50) {
+                            Vector2D mapCoord = MapToWorld(i, j);
+                            PhysBody* c2 = Engine::GetInstance().physics.get()->CreateRectangle(mapCoord.getX() + mapData.tileWidth / 2, mapCoord.getY() + mapData.tileHeight / 2, mapData.tileWidth, mapData.tileHeight, STATIC);
+                            c2->ctype = ColliderType::SPIKE;
+						}
                     }
                 }
             }

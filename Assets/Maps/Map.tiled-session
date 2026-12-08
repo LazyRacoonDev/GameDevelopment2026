@@ -1,0 +1,88 @@
+{
+    "Map/SizeTest": {
+        "height": 4300,
+        "width": 2
+    },
+    "activeFile": "MapTemplate.tmx",
+    "expandedProjectPaths": [
+        "."
+    ],
+    "file.lastUsedOpenFilter": "Todos los archivos (*)",
+    "fileStates": {
+        "Grass Mountains.tsx": {
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        },
+        "Map.tmx": {
+            "scale": 0.75,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 519.3333333333333,
+                "y": 190.66666666666663
+            }
+        },
+        "MapMetadata.tsx": {
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        },
+        "MapTemplate.tmx": {
+            "scale": 0.5,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 1077,
+                "y": 522
+            }
+        },
+        "MapTemplate.tmx#Grass Mountains": {
+            "scaleInDock": 1
+        },
+        "MapTemplate.tmx#MapMetadata": {
+            "scaleInDock": 1
+        },
+        "MapTemplate.tmx#Rock Mountains": {
+            "scaleInDock": 1
+        },
+        "MapTemplate.tmx#Suelo": {
+            "scaleInDock": 0.75
+        },
+        "MapTemplate.tmx#tmw_desert_spacing": {
+            "scaleInDock": 1
+        },
+        "Rock Mountains.tsx": {
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        },
+        "Sky.tsx": {
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        },
+        "Suelo.tsx": {
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        },
+        "TX Tileset Ground.tsx": {
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        }
+    },
+    "last.imagePath": "C:/Users/hugocc2/Documents/GitHub/GameDevelopment/Assets/Maps/Backgrounds",
+    "map.lastUsedFormat": "tmx",
+    "openFiles": [
+        "MapTemplate.tmx",
+        "MapMetadata.tsx",
+        "TX Tileset Ground.tsx",
+        "Map.tmx"
+    ],
+    "project": "Map.tiled-project",
+    "recentFiles": [
+        "Sky.tsx",
+        "Map.tmx",
+        "Rock Mountains.tsx",
+        "Grass Mountains.tsx",
+        "TX Tileset Ground.tsx",
+        "MapMetadata.tsx",
+        "MapTemplate.tmx",
+        "Suelo.tsx"
+    ],
+    "tileset.lastUsedFormat": "tsx"
+}

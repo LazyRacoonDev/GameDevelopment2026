@@ -124,6 +124,8 @@ private:
 
 	//Maximun frame duration in miliseconds.
 	int targetFrameRate = 60;
+	bool frameCap30 = false;
+	int configFrameRate = 60;
 
 	std::string gameTitle = "Platformer Game";
 

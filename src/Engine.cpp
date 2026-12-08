@@ -82,7 +82,7 @@ bool Engine::Awake() {
     LoadConfig();
     // L05: TODO 3: Read the title from the config file and set the variable gameTitle, read targetFrameRate and set the variables
     gameTitle = configFile.child("config").child("engine").child("title").child_value();
-    targetFrameRate = configFile.child("config").child("engine").child("targetFrameRate").attribute("value").as_int();
+    targetFrameRate = configFile.child("config").child("engine").child("configFrameRate").attribute("value").as_int();
 
     //Iterates the module list and calls Awake on each module
     bool result = true;
@@ -232,6 +232,17 @@ void Engine::FinishUpdate()
 // Call modules before each loop iteration
 bool Engine::PreUpdate()
 {
+    if (Engine::GetInstance().input->GetKey(SDL_SCANCODE_F11) == KEY_DOWN) {
+		frameCap30 = !frameCap30; //invierto el valor del bool si se presiona f11
+        if (frameCap30) {
+            targetFrameRate = 30;
+        }
+        else {
+			targetFrameRate = configFrameRate;
+        }
+        LOG("Se ha cambiado el framerate");
+    }
+
     //Iterates the module list and calls PreUpdate on each module
     bool result = true;
     for (const auto& module : moduleList) {

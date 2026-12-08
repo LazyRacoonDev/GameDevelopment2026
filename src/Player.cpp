@@ -230,6 +230,10 @@ void Player::GodMode() {
 			LOG("God Moe activado");
 			Engine::GetInstance().physics->SetGravityScale(pbody, 0.0f);
 		}
+		else {
+			LOG("God Mode desactivado");
+			Engine::GetInstance().physics->SetGravityScale(pbody, 1.0f); //Reseteo de gravedad que faltaba
+		}
 	}
 }
 

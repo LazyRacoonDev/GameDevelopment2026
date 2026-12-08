@@ -40,6 +40,10 @@ private:
 	std::shared_ptr<Pathfinding> pathfinding; //puntero compartido para pathfinding
 	Vector2D lastPlayerTile =Vector2D(-1,-1); //variable para ultima posicion de jugador
 
+	Vector2D lastMyTile = Vector2D(-1, -1); //variable para la ultima posicion del enemigo
+
 	void ComputePathToPlayer(); //funcion para calcular camino
+
+	void FollowPath(); //funcion para seguir el camino
 };
 

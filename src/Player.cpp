@@ -69,6 +69,7 @@ bool Player::Update(float dt)
 	Teleport();
 	ApplyPhysics();
 	Draw(dt);
+	GodMode();
 
 	return true;
 }
@@ -97,6 +98,14 @@ void Player::Move() {
 	if (Engine::GetInstance().input->GetKey(SDL_SCANCODE_D) == KEY_REPEAT) {
 		velocity.x = speed;
 		anims.SetCurrent("move");
+	}
+	if (godMode) { //metodo para volar
+		if (Engine::GetInstance().input->GetKey(SDL_SCANCODE_W) == KEY_REPEAT) {
+			velocity.y = -speed;
+		}
+		if (Engine::GetInstance().input->GetKey(SDL_SCANCODE_S) == KEY_REPEAT) {
+			velocity.y = speed;
+		}
 	}
 }
 
@@ -169,6 +178,9 @@ void Player::OnCollision(PhysBody* physA, PhysBody* physB) {
 		// Lose a life and respawn at start position
 		lives--;
 		LOG("Player lives remaining: %d", lives);
+		if (godMode) {
+			break; //si godmode esta activo, no perderá vidas el jugador.
+		}
 		if (lives > 0) {
 			// Respawn
 			pbody->SetPosition((int)startPosition.getX(), (int)startPosition.getY());
@@ -182,6 +194,8 @@ void Player::OnCollision(PhysBody* physA, PhysBody* physB) {
 			this->Destroy();
 		}
 		break;
+
+
 	case ColliderType::UNKNOWN:
 		LOG("Collision UNKNOWN");
 		break;
@@ -205,6 +219,17 @@ void Player::OnCollisionEnd(PhysBody* physA, PhysBody* physB)
 		break;
 	default:
 		break;
+	}
+}
+
+//FUNCION GOD MODE ACTIVADA CON F10
+void Player::GodMode() {
+	if (Engine::GetInstance().input->GetKey(SDL_SCANCODE_F10) == KEY_DOWN) {
+		godMode = !godMode;
+		if (godMode) {
+			LOG("God Moe activado");
+			Engine::GetInstance().physics->SetGravityScale(pbody, 0.0f);
+		}
 	}
 }
 

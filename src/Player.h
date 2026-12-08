@@ -35,6 +35,7 @@ private:
 	void Teleport();
 	void ApplyPhysics();
 	void Draw(float dt);
+	void GodMode(); //funcion de godmode
 
 public:
 
@@ -56,6 +57,8 @@ public:
 	int lives = 3;
 	// Starting position to respawn the player
 	Vector2D startPosition;
+
+	bool godMode = false; //inicializado en falso para poder activarlo con debug keys
 
 private: 
 	b2Vec2 velocity;

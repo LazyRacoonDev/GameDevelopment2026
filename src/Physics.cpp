@@ -323,6 +323,11 @@ void Physics::SetLinearVelocity(PhysBody* p, const b2Vec2& v) const
     b2Body_SetLinearVelocity(p->body, v);
 }
 
+void Physics::SetGravityScale(PhysBody* p, float scale) const
+{
+    b2Body_SetGravityScale(p->body, scale);
+}
+
 void Physics::SetLinearVelocity(PhysBody* p, float vx, float vy) const
 {
     b2Vec2 v = { vx, vy };

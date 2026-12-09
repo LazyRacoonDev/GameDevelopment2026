@@ -116,6 +116,10 @@ bool Scene::PostUpdate()
 	if (Engine::GetInstance().input->GetKey(SDL_SCANCODE_F6) == KEY_DOWN)
 		LoadState();
 
+	if (loadRequested) { 
+		loadRequested = false; LoadState(); 
+	}
+
 	//Panel de ayuda.
 	if (helpMenu) {
 		SDL_Rect panel{ 20, 20, 300, 180 };
@@ -244,6 +248,10 @@ void Scene::LoadState() {
 	{
 		CreateEntity(entityNode.attribute("name").as_string(), entityNode.attribute("x").as_float(), entityNode.attribute("y").as_float());
 	}
+}
+
+void Scene::RequestLoad() {
+	loadRequested = true;
 }
 
 // Called before quitting

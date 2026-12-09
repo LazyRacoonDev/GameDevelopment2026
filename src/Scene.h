@@ -36,6 +36,8 @@ public:
 
 	void SaveState(); //así el jugador puede llamar a la funcion
 
+	void RequestLoad();
+
 private:
 
 	std::shared_ptr<Entity> CreateEntity(const std::string& name, float x, float y);
@@ -43,4 +45,6 @@ private:
 	bool helpMenu = false; //variable para menu ayuda
 
 	void LoadState();
+
+	bool loadRequested = false;
 };

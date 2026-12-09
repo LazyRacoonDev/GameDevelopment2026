@@ -190,7 +190,13 @@ void Player::OnCollision(PhysBody* physA, PhysBody* physB) {
 		else {
 			// Player dead - destroy entity (or handle game over)
 			LOG("Player died - no lives left");
-			this->Destroy();
+			//this->Destroy();
+			lives = 3;
+			pbody->SetPosition((int)startPosition.getX(), (int)startPosition.getY());
+			Engine::GetInstance().physics->SetLinearVelocity(pbody, 0.0f, 0.0f);
+			isJumping = false;
+			anims.SetCurrent("idle");
+			Engine::GetInstance().scene->RequestLoad();
 		}
 		break;
 	case  ColliderType::CHECKPOINT: {

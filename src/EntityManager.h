@@ -32,7 +32,10 @@ public:
 
 	void AddEntity(std::shared_ptr<Entity> entity);
 
+	std::shared_ptr<Entity> GetEntity(EntityType type);
+
 	std::list<std::shared_ptr<Entity>> entities;
+
 
 private:
 

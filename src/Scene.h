@@ -36,8 +36,7 @@ public:
 
 private:
 
-	//L03: TODO 3b: Declare a Player attribute
-	std::shared_ptr<Player> player;
+	std::shared_ptr<Entity> CreateEntity(const std::string& name, float x, float y);
 
 	bool helpMenu = false; //variable para menu ayuda
 };

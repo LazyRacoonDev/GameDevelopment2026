@@ -29,9 +29,7 @@ bool Scene::Awake()
 	LOG("Loading Scene");
 	bool ret = true;
 
-	//L04: TODO 3b: Instantiate the player using the entity manager
-	player = std::dynamic_pointer_cast<Player>(Engine::GetInstance().entityManager->CreateEntity(EntityType::PLAYER));
-	player->position = Vector2D(96, 96); //temporal, borrar mas tarde
+
 
 	return ret;
 }
@@ -44,8 +42,13 @@ bool Scene::Start()
 
 	//L06 TODO 3: Call the function to load the map. 
 	Engine::GetInstance().map->Load("Assets/Maps/", "MapTemplate.tmx");
-	
+
+	/*
 	for (const auto& spawn : Engine::GetInstance().map->spawnPoints) { //recorre la lista de spawns 
+		if (spawn.name == "Player") { //si el nombre de spawn es Moneda crea una
+			std::shared_ptr<Player> player = std::dynamic_pointer_cast<Player>(Engine::GetInstance().entityManager->CreateEntity(EntityType::PLAYER)); //codigo reutilizado de la creacion de la moneda original
+			player->position = spawn.position; // da la posiivion de spawn a la moneda
+		}
 		if (spawn.name == "Moneda") { //si el nombre de spawn es Moneda crea una
 			std::shared_ptr<Item> item = std::dynamic_pointer_cast<Item>(Engine::GetInstance().entityManager->CreateEntity(EntityType::ITEM)); //codigo reutilizado de la creacion de la moneda original
 			item->position = spawn.position; // da la posiivion de spawn a la moneda
@@ -58,7 +61,14 @@ bool Scene::Start()
 			std::shared_ptr<WalkingEnemy> walker = std::dynamic_pointer_cast<WalkingEnemy>(Engine::GetInstance().entityManager->CreateEntity(EntityType::WALKING_ENEMY));
 			walker->position = spawn.position;
 		}
+		
 	}
+	*/
+
+	for (const auto& spawn : Engine::GetInstance().map->spawnPoints) {
+		CreateEntity(spawn.name, spawn.position.getX(), spawn.position.getY());
+	}
+
 	return true;
 }
 
@@ -115,11 +125,46 @@ bool Scene::PostUpdate()
 }
 
 Vector2D Scene::GetPlayerPosition() {
-	if (player == nullptr) {
+
+	std::shared_ptr<Entity> playerEntity = Engine::GetInstance().entityManager->GetEntity(EntityType::PLAYER);
+
+	if (playerEntity == nullptr) {
 		return Vector2D(0, 0); //Por si player no esta inicializado
 	}
 	else {
-		return player->position;
+		return playerEntity->position;
+	}
+}
+
+std::shared_ptr<Entity> Scene::CreateEntity(const std::string& name, float x, float y) {
+
+	EntityType type = EntityType::UNKNOWN;
+
+	if (name == "Player")
+	{
+		type = EntityType::PLAYER;
+	}
+	else if (name == "Moneda")
+	{
+		type = EntityType::ITEM;
+	}
+	else if (name == "FlyingEnemy")
+	{
+		type = EntityType::FLYING_ENEMY;
+	}
+	else if (name == "WalkingEnemy")
+	{
+		type = EntityType::WALKING_ENEMY;
+	}
+	if (type != EntityType::UNKNOWN)
+	{
+		std::shared_ptr<Entity> entity = Engine::GetInstance().entityManager->CreateEntity(type);
+		entity->position = Vector2D(x, y);
+		return entity;
+	}
+	else {
+		LOG("Scene: unknown entity class %s", name.c_str());
+		return nullptr;
 	}
 }
 

@@ -97,6 +97,16 @@ bool EntityManager::Update(float dt)
 	return ret;
 }
 
+std::shared_ptr<Entity> EntityManager::GetEntity(EntityType type)
+{
+	for (const auto& entity : entities)
+	{
+		if (entity->type == type) return entity;
+	}
+
+	return nullptr;
+}
+
 void EntityManager::InitialisePending() {
 	if (pending.empty()) return;
 

@@ -9,6 +9,7 @@
 #include "Physics.h"
 #include "EntityManager.h"
 #include "Map.h"
+#include "Checkpoint.h"
 
 Player::Player() : Entity(EntityType::PLAYER)
 {
@@ -192,8 +193,19 @@ void Player::OnCollision(PhysBody* physA, PhysBody* physB) {
 			this->Destroy();
 		}
 		break;
+	case  ColliderType::CHECKPOINT: {
 
 
+		LOG("Collision CHECKPOINT");
+		Checkpoint* checkpoint = dynamic_cast<Checkpoint*>(physB->listener);
+		if (checkpoint != nullptr && !checkpoint->activated) {
+			checkpoint->activated = true;
+			startPosition = checkpoint->position;
+			Engine::GetInstance().scene->SaveState();
+			LOG("Saved Checkpoint");
+		}
+		break;
+	}
 	case ColliderType::UNKNOWN:
 		LOG("Collision UNKNOWN");
 		break;

@@ -46,5 +46,6 @@ private:
 
 	void LoadState();
 
+	//Marca para cargar partida
 	bool loadRequested = false;
 };

@@ -40,31 +40,9 @@ bool Scene::Start()
 
 	Engine::GetInstance().audio->PlayMusic("Assets/Audio/Music/level-iv-339695.wav");
 
-	//L06 TODO 3: Call the function to load the map. 
 	Engine::GetInstance().map->Load("Assets/Maps/", "MapTemplate.tmx");
 
-	/*
-	for (const auto& spawn : Engine::GetInstance().map->spawnPoints) { //recorre la lista de spawns 
-		if (spawn.name == "Player") { //si el nombre de spawn es Moneda crea una
-			std::shared_ptr<Player> player = std::dynamic_pointer_cast<Player>(Engine::GetInstance().entityManager->CreateEntity(EntityType::PLAYER)); //codigo reutilizado de la creacion de la moneda original
-			player->position = spawn.position; // da la posiivion de spawn a la moneda
-		}
-		if (spawn.name == "Moneda") { //si el nombre de spawn es Moneda crea una
-			std::shared_ptr<Item> item = std::dynamic_pointer_cast<Item>(Engine::GetInstance().entityManager->CreateEntity(EntityType::ITEM)); //codigo reutilizado de la creacion de la moneda original
-			item->position = spawn.position; // da la posiivion de spawn a la moneda
-		}
-		if (spawn.name == "FlyingEnemy") { //si el nombre de spawn es FlyingEnemy crea uno
-			std::shared_ptr<FlyingEnemy> flyer = std::dynamic_pointer_cast<FlyingEnemy>(Engine::GetInstance().entityManager->CreateEntity(EntityType::FLYING_ENEMY));
-			flyer->position = spawn.position;
-		}
-		if (spawn.name == "WalkingEnemy") {
-			std::shared_ptr<WalkingEnemy> walker = std::dynamic_pointer_cast<WalkingEnemy>(Engine::GetInstance().entityManager->CreateEntity(EntityType::WALKING_ENEMY));
-			walker->position = spawn.position;
-		}
-		
-	}
-	*/
-
+	//Crea cada entidad del mapa segun nombre y posición
 	for (const auto& spawn : Engine::GetInstance().map->spawnPoints) {
 		CreateEntity(spawn.name, spawn.position.getX(), spawn.position.getY());
 	}
@@ -81,7 +59,6 @@ bool Scene::PreUpdate()
 // Called each loop iteration
 bool Scene::Update(float dt)
 {
-	//L03 TODO 3: Make the camera movement independent of framerate
 	float camSpeed = 1;
 
 	if(Engine::GetInstance().input->GetKey(SDL_SCANCODE_UP) == KEY_REPEAT)
@@ -123,12 +100,14 @@ bool Scene::PostUpdate()
 	//Panel de ayuda.
 	if (helpMenu) {
 		SDL_Rect panel{ 20, 20, 300, 180 };
-		Engine::GetInstance().render->DrawRectangle(panel, 0, 0, 0, 360, true, false);
+		Engine::GetInstance().render->DrawRectangle(panel, 0, 0, 0, 180, true, false);
 		Engine::GetInstance().render->DrawText("Panel de ayuda y debug", 30, 30, 255, 255, 255);
 		Engine::GetInstance().render->DrawText("H: Mostrar/Ocultar Panel.", 30, 45, 255, 255, 255);
-		Engine::GetInstance().render->DrawText("F9: Debug Colisiones", 30, 60, 255, 255, 255);
-		Engine::GetInstance().render->DrawText("F10: GodMode", 30, 75, 255, 255, 255);
-		Engine::GetInstance().render->DrawText("F11: Lock 30FPS", 30, 90, 255, 255, 255);
+		Engine::GetInstance().render->DrawText("F5: Guardar estado de juego", 30, 60, 255, 255, 255);
+		Engine::GetInstance().render->DrawText("F6: Cargar estado de  juego guardado", 30, 75, 255, 255, 255);
+		Engine::GetInstance().render->DrawText("F9: Mostrar colisiones y pathfinding", 30, 90, 255, 255, 255);
+		Engine::GetInstance().render->DrawText("F10: God Mode", 30, 105, 255, 255, 255);
+		Engine::GetInstance().render->DrawText("F11: Lockear a 30FPS", 30, 120, 255, 255, 255);
 	}
 	return ret;
 
@@ -146,6 +125,7 @@ Vector2D Scene::GetPlayerPosition() {
 	}
 }
 
+//Crea una entidad segun su nombre y la coloca en X o Y
 std::shared_ptr<Entity> Scene::CreateEntity(const std::string& name, float x, float y) {
 
 	EntityType type = EntityType::UNKNOWN;
@@ -182,6 +162,7 @@ std::shared_ptr<Entity> Scene::CreateEntity(const std::string& name, float x, fl
 	}
 }
 
+// Guarda en savegame.xml el tipo y la posición de cada entidad
 void Scene::SaveState() {
 	pugi::xml_document saveFile;
 
@@ -193,7 +174,7 @@ void Scene::SaveState() {
 
 		if (!entity->active) continue;
 
-		// The class name is what the map uses too, so the file is human readable
+		// Se traduce el tipo al nombre que usa el mapa
 		std::string name = "";
 		switch (entity->type) {
 		case EntityType::PLAYER:
@@ -232,13 +213,15 @@ void Scene::SaveState() {
 	}
 }
 
+//Destruye todo y carga el ultimo SaveState 
 void Scene::LoadState() {
 	pugi::xml_document saveFile;
 	pugi::xml_parse_result result = saveFile.load_file("savegame.xml");
 
+	//Si no hay partida guardada no destruye nada
 	if (!result)
 	{
-		LOG("No saved gamte to load (savegame.xml: %s)", result.description());
+		LOG("No saved game to load (savegame.xml: %s)", result.description());
 		return;
 	}
 	Engine::GetInstance().entityManager->DestroyAll();
@@ -250,6 +233,7 @@ void Scene::LoadState() {
 	}
 }
 
+//Pide una carga
 void Scene::RequestLoad() {
 	loadRequested = true;
 }

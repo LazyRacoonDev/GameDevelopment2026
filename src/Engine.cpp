@@ -19,14 +19,14 @@ Engine::Engine() {
 
 	LOG("Constructor Engine::Engine");
 
-    // L2: TODO 3: Measure the amount of ms that takes to execute the Engine constructor and LOG the result
+    
 	Timer timer = Timer();
     startupTime = Timer();
     frameTime = PerfTimer();
     lastSecFrameTime = PerfTimer();
     frames = 0;
 
-    // L4: TODO 1: Add the EntityManager Module to the Engine
+    
     
     // Modules
     window = std::make_shared<Window>();
@@ -34,7 +34,6 @@ Engine::Engine() {
     render = std::make_shared<Render>();
     textures = std::make_shared<Textures>();
     audio = std::make_shared<Audio>();
-    // L08: TODO 2: Add Physics module
     physics = std::make_shared<Physics>();
     scene = std::make_shared<Scene>();
     map = std::make_shared<Map>();
@@ -46,7 +45,6 @@ Engine::Engine() {
     AddModule(std::static_pointer_cast<Module>(input));
     AddModule(std::static_pointer_cast<Module>(textures));
     AddModule(std::static_pointer_cast<Module>(audio));
-    // L08: TODO 2: Add Physics module
     AddModule(std::static_pointer_cast<Module>(physics));
     AddModule(std::static_pointer_cast<Module>(map));
     AddModule(std::static_pointer_cast<Module>(scene));
@@ -55,7 +53,6 @@ Engine::Engine() {
     // Render last 
     AddModule(std::static_pointer_cast<Module>(render));
 
-    // L2: TODO 3: Log the result of the timer
 	LOG("Timer App Constructor: %f", timer.ReadMSec());
 }
 
@@ -73,14 +70,11 @@ void Engine::AddModule(std::shared_ptr<Module> module){
 // Called before render is available
 bool Engine::Awake() {
 
-    // L2: TODO 3: Measure the amount of ms that takes to execute the Awake and LOG the result
     Timer timer = Timer();
 
     LOG("Engine::Awake");
 
-    //L05 TODO 2: Add the LoadConfig() method here
     LoadConfig();
-    // L05: TODO 3: Read the title from the config file and set the variable gameTitle, read targetFrameRate and set the variables
     gameTitle = configFile.child("config").child("engine").child("title").child_value();
     targetFrameRate = configFile.child("config").child("engine").child("targetFrameRate").attribute("value").as_int();
 	configFrameRate = targetFrameRate;
@@ -88,7 +82,6 @@ bool Engine::Awake() {
     //Iterates the module list and calls Awake on each module
     bool result = true;
     for (const auto& module : moduleList) {
-        // L05: TODO 4: Call the LoadParameters function for each module
 		module->LoadParameters(configFile.child("config").child(module.get()->name.c_str()));
         result =  module->Awake();
 
@@ -96,8 +89,6 @@ bool Engine::Awake() {
 			break;
 		}
     }
-
-    // L2: TODO 3: Log the result of the timer
 	LOG("Timer App Awake(): %f", timer.ReadMSec());
 
     return result;
@@ -106,7 +97,6 @@ bool Engine::Awake() {
 // Called before the first frame
 bool Engine::Start() {
 
-    // L2: TODO 3: Measure the amount of ms that takes to execute the Start() and LOG the result
     Timer timer = Timer();
 
     LOG("Engine::Start");
@@ -120,7 +110,6 @@ bool Engine::Start() {
         }
     }
 
-    // L2: TODO 3: Log the result of the timer
 	LOG("Timer App CleanUp(): %f", timer.ReadMSec());
 	
     return result;
@@ -151,7 +140,6 @@ bool Engine::Update() {
 // Called before quitting
 bool Engine::CleanUp() {
 
-    // L2: TODO 3: Measure the amount of ms that takes to execute the Start() and LOG the result
     Timer timer = Timer();
 
     LOG("Engine::CleanUp");
@@ -165,36 +153,26 @@ bool Engine::CleanUp() {
         }
     }
 
-    // L2: TODO 3: Log the result of the timer
 	LOG("Timer App CleanUp(): %f", timer.ReadMSec());
 
     return result;
 }
 
-// ---------------------------------------------
 void Engine::PrepareUpdate()
 {
     frameTime.Start();
 }
 
-// ---------------------------------------------
 void Engine::FinishUpdate()
 {
-    // L03: TODO 1: Cap the framerate of the gameloop
     double currentDt = frameTime.ReadMs();
 	float maxFrameDuration = 1000.0f / targetFrameRate;
     if (targetFrameRate > 0 && currentDt < maxFrameDuration) {
         Uint32 delay = (Uint32)(maxFrameDuration - currentDt);
 
-        // L03: TODO 2: Measure accurately the amount of time SDL_Delay() actually waits compared to what was expected
         PerfTimer delayTimer = PerfTimer();
         SDL_Delay(delay);
-        //Measure accurately the amount of time SDL_Delay() actually waits compared to what was expected
-        //LOG("We waited for %I32u ms and got back in %f ms",delay,delayTimer.ReadMs()); // Uncomment this line to see the results
     }
-
-	// L2: TODO 4: Calculate:
-	
     // Amount of frames since startup
     frameCount++;
 
@@ -291,11 +269,6 @@ bool Engine::LoadConfig()
 {
     bool ret = true;
 
-    // L05: TODO 2: Load config.xml file using load_file() method from the xml_document class
-    // If the result is ok get the main node of the XML
-    // else, log the error
-    // check https://pugixml.org/docs/quickstart.html#loading
-
     pugi::xml_parse_result result = configFile.load_file("config.xml");
     if (result)
     {
@@ -308,5 +281,3 @@ bool Engine::LoadConfig()
 
     return ret;
 }
-
-

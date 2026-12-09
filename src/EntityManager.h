@@ -38,7 +38,6 @@ public:
 
 	void DestroyAll();
 
-
 private:
 
 	std::list<std::shared_ptr<Entity>> pending;

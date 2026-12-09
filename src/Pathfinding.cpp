@@ -46,7 +46,6 @@ bool Pathfinding::CleanUp()
     return true;
 }
 
-// L11: BFS Pathfinding methods
 void Pathfinding::ResetPath(Vector2D pos) {
 
     // Clear the queue
@@ -54,12 +53,10 @@ void Pathfinding::ResetPath(Vector2D pos) {
         frontier.pop();
     }
 
-    // L12: clear the Dijkstra frontier as well
     while (!frontierDijkstra.empty()) {
         frontierDijkstra.pop();
     }
 
-    // L13: clear the A* frontier
     while (!frontierAStar.empty()) {
         frontierAStar.pop();
     }
@@ -70,13 +67,11 @@ void Pathfinding::ResetPath(Vector2D pos) {
         for (int j = 0; j < mapSize.getY(); j++) {
             visited[i][j] = false;
 
-            // L12: clear the breadcrumbs and the accumulated costs
             breadcrumbs[i][j] = Vector2D(-1, -1);
             costSoFar[i][j] = 0;
         }
     }
 
-    // L12: clear the path from the previous search
     pathTiles.clear();
 
     if (!IsWalkable((int)pos.getX(), (int)pos.getY()))
@@ -90,11 +85,10 @@ void Pathfinding::ResetPath(Vector2D pos) {
     visited[(int)pos.getX()][(int)pos.getY()] = true;
     frontier.push(pos);
 
-    // L12: the start tile is its own breadcrumb. ComputePath walks the breadcrumbs
-    // backwards and stops when a tile points to itself, so this is what ends the walk.
+    // ComputePath walks the breadcrumbs backwards and stops when a tile points to itself,
+    // so this is what ends the walk.
     breadcrumbs[(int)pos.getX()][(int)pos.getY()] = pos;
 
-    // L12: the start costs nothing to reach, and seeds the Dijkstra frontier
     costSoFar[(int)pos.getX()][(int)pos.getY()] = 0;
     frontierDijkstra.push(std::make_pair(0, pos));
     frontierAStar.push(std::make_pair(0, pos));
@@ -121,8 +115,6 @@ void Pathfinding::DrawPath() {
             }
         }
     }
-
-    // Draw frontier
     
     // Create a copy of the queue to iterate over
     std::queue<Vector2D> frontierCopy = frontier;

@@ -51,7 +51,6 @@ std::shared_ptr<Entity> EntityManager::CreateEntity(EntityType type)
 {
 	std::shared_ptr<Entity> entity = std::make_shared<Entity>();
 
-	//L04: TODO 3a: Instantiate entity according to the type and add the new entity to the list of Entities
 	switch (type)
 	{
 	case EntityType::PLAYER:
@@ -73,7 +72,7 @@ std::shared_ptr<Entity> EntityManager::CreateEntity(EntityType type)
 		break;
 	}
 
-	pending.push_back(entity);
+	pending.push_back(entity); 
 
 	return entity;
 }
@@ -101,6 +100,7 @@ bool EntityManager::Update(float dt)
 	return ret;
 }
 
+//Busca la entidad de un tipo
 std::shared_ptr<Entity> EntityManager::GetEntity(EntityType type)
 {
 	for (const auto& entity : entities)
@@ -111,6 +111,7 @@ std::shared_ptr<Entity> EntityManager::GetEntity(EntityType type)
 	return nullptr;
 }
 
+//Arranca las entidades creadas despues del inicio
 void EntityManager::InitialisePending() {
 	if (pending.empty()) return;
 
@@ -121,9 +122,9 @@ void EntityManager::InitialisePending() {
 	for (const auto& entity : batch) entity->Start();
 
 	entities.splice(entities.end(), batch);
-
 }
 
+//Se encarga de limpiar todas las entidades
 void EntityManager::DestroyAll() {
 	for (const auto& entity : entities) entity->CleanUp();
 	for (const auto& entity : pending) entity->CleanUp();

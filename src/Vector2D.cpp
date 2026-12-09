@@ -58,7 +58,8 @@ bool Vector2D::operator==(const Vector2D& other) const {
     return x == other.x && y == other.y;
 }
 
-bool Vector2D::operator!=(const Vector2D & other) const { //arreglo de error 
+//Sirve para comparar vectores
+bool Vector2D::operator!=(const Vector2D & other) const { //R 
 	return !(*this == other); //dos vectores son diferentes si no son el mismo
 }
 

@@ -34,19 +34,15 @@ bool Player::Start() {
 	anims.LoadFromTSX("Assets/Textures/PLayer2_Spritesheet.tsx", aliases);
 	anims.SetCurrent("idle");
 
-	//L03: TODO 2: Initialize Player parameters
 	texture = Engine::GetInstance().textures->Load("Assets/Textures/player2_spritesheet.png");
 
-	// L08 TODO 5: Add physics to the player - initialize physics body
 	//Engine::GetInstance().textures->GetSize(texture, texW, texH);
 	texW = 32;
 	texH = 32;
 	pbody = Engine::GetInstance().physics->CreateCircle((int)position.getX(), (int)position.getY(), texW / 2, bodyType::DYNAMIC);
 
-	// L08 TODO 6: Assign player class (using "this") to the listener of the pbody. This makes the Physics module to call the OnCollision method
 	pbody->listener = this;
 
-	// L08 TODO 7: Assign collider type
 	pbody->ctype = ColliderType::PLAYER;
 
 	//initialize audio effect
@@ -137,7 +133,6 @@ void Player::Draw(float dt) {
 	position.setX((float)x);
 	position.setY((float)y);
 
-	//L10: TODO 7: Center the camera on the player
 	Vector2D mapSize = Engine::GetInstance().map->GetMapSizeInPixels();
 	float limitLeft = Engine::GetInstance().render->camera.w / 4;
 	float limitRight = mapSize.getX() - Engine::GetInstance().render->camera.w * 3 / 4;
@@ -145,7 +140,6 @@ void Player::Draw(float dt) {
 		Engine::GetInstance().render->camera.x = -position.getX() + Engine::GetInstance().render->camera.w / 4;
 	}
 
-	// L10: TODO 5: Draw the player using the texture and the current animation frame
 	Engine::GetInstance().render->DrawTexture(texture, x - texW / 2, y - texH / 2, &animFrame);
 }
 
@@ -157,7 +151,6 @@ bool Player::CleanUp()
 	return true;
 }
 
-// L08 TODO 6: Define OnCollision function for the player. 
 void Player::OnCollision(PhysBody* physA, PhysBody* physB) {
 	switch (physB->ctype)
 	{
@@ -230,7 +223,7 @@ void Player::GodMode() {
 	if (Engine::GetInstance().input->GetKey(SDL_SCANCODE_F10) == KEY_DOWN) {
 		godMode = !godMode;
 		if (godMode) {
-			LOG("God Moe activado");
+			LOG("God Mode activado");
 			Engine::GetInstance().physics->SetGravityScale(pbody, 0.0f);
 		}
 		else {
@@ -240,10 +233,12 @@ void Player::GodMode() {
 	}
 }
 
+//Resta una vida, si el jugador no tiene, carga la última partida guardada.
 void Player::TakeDamage() {
-	if (godMode) { //movido para no perder vidas en god mode
+	if (godMode) { //Esquiva el daño si el jugador esta en god mode
 		return; 
 	}
+
 	// Lose a life and respawn at start position
 	lives--;
 	LOG("Player lives remaining: %d", lives);
@@ -256,8 +251,7 @@ void Player::TakeDamage() {
 	}
 	else {
 		// Player dead - destroy entity (or handle game over)
-		LOG("Player died - no lives left");
-		//this->Destroy();
+		LOG("Player died - no lives left");;
 		lives = 3;
 		pbody->SetPosition((int)startPosition.getX(), (int)startPosition.getY());
 		Engine::GetInstance().physics->SetLinearVelocity(pbody, 0.0f, 0.0f);

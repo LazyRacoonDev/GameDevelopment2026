@@ -162,6 +162,10 @@ std::shared_ptr<Entity> Scene::CreateEntity(const std::string& name, float x, fl
 	{
 		type = EntityType::WALKING_ENEMY;
 	}
+	else if (name == "Checkpoint")
+	{
+		type = EntityType::CHECKPOINT;
+	}
 	if (type != EntityType::UNKNOWN)
 	{
 		std::shared_ptr<Entity> entity = Engine::GetInstance().entityManager->CreateEntity(type);
@@ -199,6 +203,9 @@ void Scene::SaveState() {
 			break;
 		case EntityType::WALKING_ENEMY:
 			name = "WalkingEnemy";
+			break;
+		case EntityType::CHECKPOINT:
+			name = "Checkpoint";
 			break;
 		default: break;
 		}

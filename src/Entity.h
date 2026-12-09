@@ -9,6 +9,7 @@ enum class EntityType
 	ITEM,
 	FLYING_ENEMY,
 	WALKING_ENEMY,
+	CHECKPOINT,
 	UNKNOWN
 };
 

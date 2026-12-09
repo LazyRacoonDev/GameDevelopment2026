@@ -174,34 +174,9 @@ void Player::OnCollision(PhysBody* physA, PhysBody* physB) {
 		break;
 	case ColliderType::SPIKE:
 		LOG("Collision SPIKE");
-		if (godMode) { //movido para no perder vidas en god mode
-			break; //si godmode esta activo, no perderá vidas el jugador.
-		}
-		// Lose a life and respawn at start position
-		lives--;
-		LOG("Player lives remaining: %d", lives);
-		if (lives > 0) {
-			// Respawn
-			pbody->SetPosition((int)startPosition.getX(), (int)startPosition.getY());
-			Engine::GetInstance().physics->SetLinearVelocity(pbody, 0.0f, 0.0f);
-			isJumping = false;
-			anims.SetCurrent("idle");
-		}
-		else {
-			// Player dead - destroy entity (or handle game over)
-			LOG("Player died - no lives left");
-			//this->Destroy();
-			lives = 3;
-			pbody->SetPosition((int)startPosition.getX(), (int)startPosition.getY());
-			Engine::GetInstance().physics->SetLinearVelocity(pbody, 0.0f, 0.0f);
-			isJumping = false;
-			anims.SetCurrent("idle");
-			Engine::GetInstance().scene->RequestLoad();
-		}
+		TakeDamage();
 		break;
 	case  ColliderType::CHECKPOINT: {
-
-
 		LOG("Collision CHECKPOINT");
 		Checkpoint* checkpoint = dynamic_cast<Checkpoint*>(physB->listener);
 		if (checkpoint != nullptr && !checkpoint->activated) {
@@ -230,6 +205,18 @@ void Player::OnCollisionEnd(PhysBody* physA, PhysBody* physB)
 	case ColliderType::ITEM:
 		LOG("End Collision ITEM");
 		break;
+	case ColliderType::ENEMY: {
+		LOG("Collision Enemy");
+		bool fromAbove = position.getY() < physB->listener->position.getY() - 16;  //comprueba si el player esta por encima del enemigo
+		if (fromAbove) {
+			physB->listener->Kill();
+			Engine::GetInstance().physics->SetYVelocity(pbody, -jumpForce * 2);
+		}
+		else {
+			TakeDamage();
+		}
+		break;
+	}
 	case ColliderType::UNKNOWN:
 		LOG("End Collision UNKNOWN");
 		break;
@@ -253,3 +240,29 @@ void Player::GodMode() {
 	}
 }
 
+void Player::TakeDamage() {
+	if (godMode) { //movido para no perder vidas en god mode
+		return; 
+	}
+	// Lose a life and respawn at start position
+	lives--;
+	LOG("Player lives remaining: %d", lives);
+	if (lives > 0) {
+		// Respawn
+		pbody->SetPosition((int)startPosition.getX(), (int)startPosition.getY());
+		Engine::GetInstance().physics->SetLinearVelocity(pbody, 0.0f, 0.0f);
+		isJumping = false;
+		anims.SetCurrent("idle");
+	}
+	else {
+		// Player dead - destroy entity (or handle game over)
+		LOG("Player died - no lives left");
+		//this->Destroy();
+		lives = 3;
+		pbody->SetPosition((int)startPosition.getX(), (int)startPosition.getY());
+		Engine::GetInstance().physics->SetLinearVelocity(pbody, 0.0f, 0.0f);
+		isJumping = false;
+		anims.SetCurrent("idle");
+		Engine::GetInstance().scene->RequestLoad();
+	}
+}

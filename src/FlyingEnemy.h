@@ -26,6 +26,8 @@ public:
 
 	void OnCollision(PhysBody* physA, PhysBody* physB);
 
+	void Kill();
+
 private:
 
 	SDL_Texture* texture;
@@ -45,5 +47,7 @@ private:
 	void ComputePathToPlayer(Vector2D targetTile); //funcion para calcular camino hasta targetTile
 
 	void FollowPath(); //funcion para seguir el camino
+
+	bool dead = false;
 };
 

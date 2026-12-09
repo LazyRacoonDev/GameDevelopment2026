@@ -47,6 +47,8 @@ public:
 		return true;
 	}
 
+	virtual void Kill() {};
+
 	void Enable()
 	{
 		if (!active)

@@ -82,8 +82,11 @@ bool WalkingEnemy::CleanUp()
 		pathfinding->CleanUp();
 	}
 
+	if (pbody != nullptr) {
+		Engine::GetInstance().physics->DeletePhysBody(pbody);
+	}
 	Engine::GetInstance().textures->UnLoad(texture);
-	Engine::GetInstance().physics->DeletePhysBody(pbody);
+
 	return true;
 }
 
@@ -129,4 +132,14 @@ void WalkingEnemy::FollowPath() { //mueve la hacia la siguiente casilla
 		Engine::GetInstance().physics->SetXVelocity(pbody, vx);
 	}
 	
+}
+
+void WalkingEnemy::Kill() {
+	if (dead ) {
+		return;
+	}
+	dead = true;
+	Engine::GetInstance().physics->DeletePhysBody(pbody);
+	pbody = nullptr;
+	active = false;
 }

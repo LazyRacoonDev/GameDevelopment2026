@@ -64,4 +64,5 @@ private:
 	b2Vec2 velocity;
 	AnimationSet anims;
 
+	void TakeDamage();
 };

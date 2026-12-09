@@ -79,8 +79,12 @@ bool FlyingEnemy::CleanUp()
 		pathfinding->CleanUp();
 	}
 
+	if (pbody != nullptr) {
+		Engine::GetInstance().physics->DeletePhysBody(pbody);
+	}
+
 	Engine::GetInstance().textures->UnLoad(texture);
-	Engine::GetInstance().physics->DeletePhysBody(pbody);
+	
 	return true;
 }
 
@@ -117,4 +121,14 @@ void FlyingEnemy::FollowPath() { //mueve la avispa hacia la siguiente casilla
 	Vector2D velocity = direction.normalized() * speed; //deja la dirección y la velocidad fija
 
 	Engine::GetInstance().physics->SetLinearVelocity(pbody, velocity.getX(), velocity.getY());  //se mueve independientemente del framerate
+}
+
+void FlyingEnemy::Kill() {
+	if (dead) {
+		return;
+	}
+	dead = true;
+	Engine::GetInstance().physics->DeletePhysBody(pbody);
+	pbody = nullptr;
+	active = false;
 }

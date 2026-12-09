@@ -21,31 +21,13 @@ EntityManager::~EntityManager()
 bool EntityManager::Awake()
 {
 	LOG("Loading Entity Manager");
-	bool ret = true;
-
-	//Iterates over the entities and calls the Awake
-	for(const auto entity : entities)
-	{
-		if (entity->active == false) continue;
-		ret = entity->Awake();
-	}
-
-	return ret;
-
+	return true;
 }
 
 bool EntityManager::Start() {
+	InitialisePending();
 
-	bool ret = true; 
-
-	//Iterates over the entities and calls Start
-	for(const auto entity : entities)
-	{
-		if (entity->active == false) continue;
-		ret = entity->Start();
-	}
-
-	return ret;
+	return true;
 }
 
 // Called before quitting
@@ -60,7 +42,7 @@ bool EntityManager::CleanUp()
 	}
 
 	entities.clear();
-
+	pending.clear();
 	return ret;
 }
 
@@ -87,7 +69,7 @@ std::shared_ptr<Entity> EntityManager::CreateEntity(EntityType type)
 		break;
 	}
 
-	entities.push_back(entity);
+	pending.push_back(entity);
 
 	return entity;
 }
@@ -100,11 +82,12 @@ void EntityManager::DestroyEntity(std::shared_ptr<Entity> entity)
 
 void EntityManager::AddEntity(std::shared_ptr<Entity> entity)
 {
-	if ( entity != nullptr) entities.push_back(entity);
+	if ( entity != nullptr) pending.push_back(entity);
 }
 
 bool EntityManager::Update(float dt)
 {
+	InitialisePending();
 	bool ret = true;
 	for(const auto entity : entities)
 	{
@@ -112,4 +95,17 @@ bool EntityManager::Update(float dt)
 		ret = entity->Update(dt);
 	}
 	return ret;
+}
+
+void EntityManager::InitialisePending() {
+	if (pending.empty()) return;
+
+	std::list<std::shared_ptr<Entity>>batch;
+	batch.swap(pending);
+
+	for (const auto& entity : batch) entity->Awake();
+	for (const auto& entity : batch) entity->Start();
+
+	entities.splice(entities.end(), batch);
+
 }

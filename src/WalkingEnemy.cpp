@@ -28,7 +28,7 @@ bool WalkingEnemy::Start() {
 	texH = 32;
 
 	// L08 TODO 4: Add a physics to an item - initialize the physics body
-	pbody = Engine::GetInstance().physics->CreateCircle((int)position.getX() + texH / 2, (int)position.getY() + texH / 2, texH / 2, bodyType::DYNAMIC);
+	pbody = Engine::GetInstance().physics->CreateCircle((int)position.getX(), (int)position.getY(), texH / 2, bodyType::DYNAMIC);
 
 	// L08 TODO 7: Assign collider type
 	pbody->ctype = ColliderType::ENEMY;

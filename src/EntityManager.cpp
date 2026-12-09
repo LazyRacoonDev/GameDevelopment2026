@@ -6,6 +6,7 @@
 #include "Log.h"
 #include "Item.h"
 #include "FlyingEnemy.h"
+#include "WalkingEnemy.h"
 
 EntityManager::EntityManager() : Module()
 {
@@ -78,6 +79,9 @@ std::shared_ptr<Entity> EntityManager::CreateEntity(EntityType type)
 		break;
 	case EntityType::FLYING_ENEMY:
 		entity = std::make_shared<FlyingEnemy>();
+		break;
+	case EntityType::WALKING_ENEMY:
+		entity = std::make_shared<WalkingEnemy>();
 		break;
 	default:
 		break;

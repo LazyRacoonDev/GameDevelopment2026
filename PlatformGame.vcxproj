@@ -164,6 +164,7 @@
     <ClCompile Include="src\Textures.cpp" />
     <ClCompile Include="src\Timer.cpp" />
     <ClCompile Include="src\Vector2D.cpp" />
+    <ClCompile Include="src\WalkingEnemy.cpp" />
     <ClCompile Include="src\Window.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -187,6 +188,7 @@
     <ClInclude Include="src\Textures.h" />
     <ClInclude Include="src\Timer.h" />
     <ClInclude Include="src\Vector2D.h" />
+    <ClInclude Include="src\WalkingEnemy.h" />
     <ClInclude Include="src\Window.h" />
   </ItemGroup>
   <ItemGroup>

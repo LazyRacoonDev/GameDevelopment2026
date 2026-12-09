@@ -365,7 +365,7 @@ void Pathfinding::PropagateDijkstra() {
     }
 }
 
-void Pathfinding::PropagateAStar(ASTAR_HEURISTICS heuristic, Vector2D destinationTile) { //se ha añadido nuevo parametro para que la avispa se quede encima del player
+void Pathfinding::PropagateAStar(ASTAR_HEURISTICS heuristic, Vector2D destinationTile) { //se ha añadido nuevo parametro
 
 
     bool foundDestination = false;
@@ -388,19 +388,25 @@ void Pathfinding::PropagateAStar(ASTAR_HEURISTICS heuristic, Vector2D destinatio
         //remove the first element from the queue
         frontierAStar.pop();
 
+        bool standing = (!IsWalkable((int)frontierTile.getX(), (int)frontierTile.getY() + 1));  //si la casilla tiene suelo debajo el enemigo esta de pie y no cayendo
+
         //Get the neighbors (4 directions)
         std::list<Vector2D> neighbors;
-        if (IsWalkable((int)frontierTile.getX() + 1, (int)frontierTile.getY())) {
+
+        //reglas de enemigos
+        //Volador: 4 direcciones
+        //caminante: solo izquierda y derecha, abajo si esta cayendo TODO: a futuro hacer que puedan saltar unos tiles.
+        if (IsWalkable((int)frontierTile.getX() + 1, (int)frontierTile.getY()) && (!groundOnly || standing))  { //derecha
             neighbors.push_back(Vector2D(frontierTile.getX() + 1, frontierTile.getY()));
         }
-        if (IsWalkable((int)frontierTile.getX(), (int)frontierTile.getY() + 1)) {
-            neighbors.push_back(Vector2D(frontierTile.getX(), frontierTile.getY() + 1));
-        }
-        if (IsWalkable((int)frontierTile.getX() - 1, (int)frontierTile.getY())) {
+        if (IsWalkable((int)frontierTile.getX() - 1, (int)frontierTile.getY()) && (!groundOnly || standing)) { //izquierda
             neighbors.push_back(Vector2D(frontierTile.getX() - 1, frontierTile.getY()));
         }
-        if (IsWalkable((int)frontierTile.getX(), (int)frontierTile.getY() - 1)) {
+        if (IsWalkable((int)frontierTile.getX(), (int)frontierTile.getY() - 1) && !groundOnly) { //arriba
             neighbors.push_back(Vector2D(frontierTile.getX(), frontierTile.getY() - 1));
+        }
+        if (IsWalkable((int)frontierTile.getX(), (int)frontierTile.getY() + 1)) { //abajo
+            neighbors.push_back(Vector2D(frontierTile.getX(), frontierTile.getY() + 1));
         }
 
         //For each neighbor, compute the priority and add it to the frontier queue

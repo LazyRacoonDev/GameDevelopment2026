@@ -34,7 +34,9 @@ public:
     void PropagateDijkstra();
 
     // L13: A* Pathfinding methods
-    void PropagateAStar(ASTAR_HEURISTICS heuristic, Vector2D destinationTile); //se ha añadido nuevo parametro para que la avispa se quede por encima del player
+    void PropagateAStar(ASTAR_HEURISTICS heuristic, Vector2D destinationTile); //Modificado del handout, se pasa destiono como parametro para los enemigos
+
+    bool groundOnly = false; //solo se mueven si estan pisando suelo
     
 public:
 

@@ -12,6 +12,7 @@
 #include "Map.h"
 #include "Item.h"
 #include "FlyingEnemy.h"
+#include "WalkingEnemy.h"
 
 Scene::Scene() : Module()
 {
@@ -51,6 +52,10 @@ bool Scene::Start()
 		if (spawn.name == "FlyingEnemy") { //si el nombre de spawn es FlyingEnemy crea uno
 			std::shared_ptr<FlyingEnemy> flyer = std::dynamic_pointer_cast<FlyingEnemy>(Engine::GetInstance().entityManager->CreateEntity(EntityType::FLYING_ENEMY));
 			flyer->position = spawn.position;
+		}
+		if (spawn.name == "WalkingEnemy") {
+			std::shared_ptr<WalkingEnemy> walker = std::dynamic_pointer_cast<WalkingEnemy>(Engine::GetInstance().entityManager->CreateEntity(EntityType::WALKING_ENEMY));
+			walker->position = spawn.position;
 		}
 	}
 	return true;

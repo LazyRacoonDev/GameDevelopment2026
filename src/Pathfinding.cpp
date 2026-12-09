@@ -214,13 +214,37 @@ bool Pathfinding::IsWalkable(int x, int y) {
             int gid = layerNav->Get(x, y);
 
 			//Check if the gid is different from the blocked gid
-            if (gid != blockedGid) {
+            if (gid != blockedGid && !(groundOnly && gid == highCostGid)) { //el enemigo que camina no puede pasar pero el que vuela si
                 isWalkable = true;
             }
         }
 	}
 
     return isWalkable;
+}
+ 
+bool Pathfinding::IsGround(int x, int y) { //copiada de IsWalkable
+
+    bool isGround = false;
+
+    // L11: TODO 3: return true only if x and y are within map limits
+    // and the tile is walkable (not blocked)
+    if (layerNav != nullptr) {
+
+        //Check map limits
+        if (x >= 0 && x < map->GetMapSizeInTiles().getX() &&
+            y >= 0 && y < map->GetMapSizeInTiles().getY()) {
+            //Get the gid of the tile
+            int gid = layerNav->Get(x, y);
+
+            //Check if the gid is different from the blocked gid
+            if (gid == blockedGid) { //cambio para ver si es suelo solido (gid 49)
+                isGround = true;
+            }
+        }
+    }
+
+    return isGround;
 }
 
 void Pathfinding::PropagateBFS() {
@@ -388,7 +412,7 @@ void Pathfinding::PropagateAStar(ASTAR_HEURISTICS heuristic, Vector2D destinatio
         //remove the first element from the queue
         frontierAStar.pop();
 
-        bool standing = (!IsWalkable((int)frontierTile.getX(), (int)frontierTile.getY() + 1));  //si la casilla tiene suelo debajo el enemigo esta de pie y no cayendo
+        bool standing = (IsGround((int)frontierTile.getX(), (int)frontierTile.getY() + 1));  //si la casilla tiene suelo debajo el enemigo esta de pie y no cayendo
 
         //Get the neighbors (4 directions)
         std::list<Vector2D> neighbors;

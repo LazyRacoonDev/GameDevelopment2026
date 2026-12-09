@@ -26,6 +26,7 @@ public:
     void ResetPath(Vector2D pos);
     void DrawPath();
     bool IsWalkable(int x, int y);
+    bool IsGround(int x, int y);
     void PropagateBFS();
 
     // L12: Path reconstruction and Dijkstra

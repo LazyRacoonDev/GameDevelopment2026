@@ -119,3 +119,11 @@ void EntityManager::InitialisePending() {
 	entities.splice(entities.end(), batch);
 
 }
+
+void EntityManager::DestroyAll() {
+	for (const auto& entity : entities) entity->CleanUp();
+	for (const auto& entity : pending) entity->CleanUp();
+
+	entities.clear();
+	pending.clear();
+}

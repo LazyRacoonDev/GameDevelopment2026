@@ -39,4 +39,8 @@ private:
 	std::shared_ptr<Entity> CreateEntity(const std::string& name, float x, float y);
 
 	bool helpMenu = false; //variable para menu ayuda
+
+	void SaveState();
+
+	void LoadState();
 };

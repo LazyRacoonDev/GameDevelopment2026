@@ -110,6 +110,11 @@ bool Scene::PostUpdate()
 	if(Engine::GetInstance().input->GetKey(SDL_SCANCODE_ESCAPE) == KEY_DOWN)
 		ret = false;
 
+	if (Engine::GetInstance().input->GetKey(SDL_SCANCODE_F5) == KEY_DOWN)
+		SaveState();
+
+	if (Engine::GetInstance().input->GetKey(SDL_SCANCODE_F6) == KEY_DOWN)
+		LoadState();
 
 	//Panel de ayuda.
 	if (helpMenu) {
@@ -122,6 +127,7 @@ bool Scene::PostUpdate()
 		Engine::GetInstance().render->DrawText("F11: Lock 30FPS", 30, 90, 255, 255, 255);
 	}
 	return ret;
+
 }
 
 Vector2D Scene::GetPlayerPosition() {
@@ -165,6 +171,71 @@ std::shared_ptr<Entity> Scene::CreateEntity(const std::string& name, float x, fl
 	else {
 		LOG("Scene: unknown entity class %s", name.c_str());
 		return nullptr;
+	}
+}
+
+void Scene::SaveState() {
+	pugi::xml_document saveFile;
+
+	pugi::xml_node root = saveFile.append_child("savegame");
+
+	pugi::xml_node entitiesNode = root.append_child("entities");
+
+	for (const auto& entity : Engine::GetInstance().entityManager->entities) {
+
+		if (!entity->active) continue;
+
+		// The class name is what the map uses too, so the file is human readable
+		std::string name = "";
+		switch (entity->type) {
+		case EntityType::PLAYER:
+				name = "Player";
+				break;
+		case EntityType::ITEM:
+			name = "Moneda";
+			break;
+		case EntityType::FLYING_ENEMY:
+			name = "FlyingEnemy";
+			break;
+		case EntityType::WALKING_ENEMY:
+			name = "WalkingEnemy";
+			break;
+		default: break;
+		}
+
+		if (name.empty()) continue;
+
+		pugi::xml_node entityNode = entitiesNode.append_child("entity");
+		
+		entityNode.append_attribute("name") = name.c_str();
+		entityNode.append_attribute("x") = entity->position.getX();
+		entityNode.append_attribute("y") = entity->position.getY();
+
+	}
+
+	if (saveFile.save_file("savegame.xml")) {
+		LOG("Game saved to savegame.xml");
+	}
+	else {
+		LOG("Could not write savegame.xml");
+	}
+}
+
+void Scene::LoadState() {
+	pugi::xml_document saveFile;
+	pugi::xml_parse_result result = saveFile.load_file("savegame.xml");
+
+	if (!result)
+	{
+		LOG("No saved gamte to load (savegame.xml: %s)", result.description());
+		return;
+	}
+	Engine::GetInstance().entityManager->DestroyAll();
+
+	pugi::xml_node root = saveFile.child("savegame");
+	for (pugi::xml_node entityNode = root.child("entities").child("entity"); entityNode; entityNode = entityNode.next_sibling("entity"))
+	{
+		CreateEntity(entityNode.attribute("name").as_string(), entityNode.attribute("x").as_float(), entityNode.attribute("y").as_float());
 	}
 }
 

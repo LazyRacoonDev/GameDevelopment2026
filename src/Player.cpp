@@ -21,10 +21,6 @@ Player::~Player() {
 
 bool Player::Awake() {
 
-	//L03: TODO 2: Initialize Player parameters
-	position = Vector2D(96, 96);
-
-	// Save start position for respawn
 	startPosition = position;
 
 	return true;
@@ -156,6 +152,7 @@ bool Player::CleanUp()
 {
 	LOG("Cleanup player");
 	Engine::GetInstance().textures->UnLoad(texture);
+	Engine::GetInstance().physics->DeletePhysBody(pbody);
 	return true;
 }
 
@@ -176,12 +173,12 @@ void Player::OnCollision(PhysBody* physA, PhysBody* physB) {
 		break;
 	case ColliderType::SPIKE:
 		LOG("Collision SPIKE");
+		if (godMode) { //movido para no perder vidas en god mode
+			break; //si godmode esta activo, no perderá vidas el jugador.
+		}
 		// Lose a life and respawn at start position
 		lives--;
 		LOG("Player lives remaining: %d", lives);
-		if (godMode) {
-			break; //si godmode esta activo, no perderá vidas el jugador.
-		}
 		if (lives > 0) {
 			// Respawn
 			pbody->SetPosition((int)startPosition.getX(), (int)startPosition.getY());

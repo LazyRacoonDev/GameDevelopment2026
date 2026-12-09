@@ -31,6 +31,7 @@ bool Scene::Awake()
 
 	//L04: TODO 3b: Instantiate the player using the entity manager
 	player = std::dynamic_pointer_cast<Player>(Engine::GetInstance().entityManager->CreateEntity(EntityType::PLAYER));
+	player->position = Vector2D(96, 96); //temporal, borrar mas tarde
 
 	return ret;
 }

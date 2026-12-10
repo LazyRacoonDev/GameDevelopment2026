@@ -178,6 +178,18 @@ void Player::OnCollision(PhysBody* physA, PhysBody* physB) {
 			Engine::GetInstance().scene->SaveState();
 			LOG("Saved Checkpoint");
 		}
+	}
+		break;
+	case ColliderType::ENEMY: {
+		LOG("Collision Enemy");
+		bool fromAbove = position.getY() < physB->listener->position.getY() - 16;  //comprueba si el player esta por encima del enemigo
+		if (fromAbove) {
+			physB->listener->Kill();
+			Engine::GetInstance().physics->SetYVelocity(pbody, -jumpForce * 2);
+		}
+		else {
+			TakeDamage();
+		}
 		break;
 	}
 	case ColliderType::UNKNOWN:
@@ -198,18 +210,6 @@ void Player::OnCollisionEnd(PhysBody* physA, PhysBody* physB)
 	case ColliderType::ITEM:
 		LOG("End Collision ITEM");
 		break;
-	case ColliderType::ENEMY: {
-		LOG("Collision Enemy");
-		bool fromAbove = position.getY() < physB->listener->position.getY() - 16;  //comprueba si el player esta por encima del enemigo
-		if (fromAbove) {
-			physB->listener->Kill();
-			Engine::GetInstance().physics->SetYVelocity(pbody, -jumpForce * 2);
-		}
-		else {
-			TakeDamage();
-		}
-		break;
-	}
 	case ColliderType::UNKNOWN:
 		LOG("End Collision UNKNOWN");
 		break;
